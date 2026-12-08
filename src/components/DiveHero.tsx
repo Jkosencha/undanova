@@ -11,6 +11,10 @@
  * 4. Further scroll: the background drifts, the wordmark lifts and fades, and the laptop zooms until
  *    its screen fills the window. The small page then hands over to the real, full-size text.
  *
+ * Site change to the demo: the preview on the screen is the real page laid out at the window's size and
+ * scaled down onto the screen, so the zoom lands it exactly on the full-size text; the two swap the
+ * moment the zoom ends (no gap, no slide), which makes the zoom read as entering that page.
+ *
  * Put the section that follows this hero on background #153A4C so the hand-off is seamless.
  */
 
@@ -144,15 +148,24 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
 
   // Scroll: parallax, zoom into the screen, hand over to the real text
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dive = diveRef.current, scene = sceneRef.current, bg = bgRef.current, word = wordRef.current;
     const laptop = laptopRef.current, screen = screenRef.current, pvin = pvinRef.current;
     const ed = edRef.current, pv = pvRef.current;
     const fin = finalRef.current, cue = cueRef.current;
     if (!dive || !scene || !bg || !word || !laptop || !screen || !pvin || !ed || !pv || !fin || !cue) return;
 
-    let m: { dx: number; dy: number; zoom: number; H: number } | null = null;
+    let m: { dx: number; dy: number; zoom: number; H: number; W: number; rw: number; rh: number; nav: number } | null = null;
     let ticking = false;
+
+    // The preview page sits on the screen at the window's size, scaled to fit the visible part of the
+    // screen (c: 0 = split with the editor, 1 = full screen). At c = 1 its scale is exactly 1 / zoom, so
+    // when the zoom ends it is the same size and position as the real page.
+    const placePreview = (c: number) => {
+      if (!m) return;
+      const k = Math.min((((54 + 46 * c) / 100) * m.rw) / m.W, m.rh / m.H) / 1.06;
+      pvin.style.transform = `translate(-50%, -50%) translateY(${(m.nav / 2) * k}px) scale(${k})`;
+    };
 
     const frame = () => {
       ticking = false;
@@ -166,6 +179,7 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
       ed.style.transform = `translateX(${-100 * c}%)`;
       ed.style.opacity = String(1 - c);
       pv.style.width = `${54 + 46 * c}%`;
+      placePreview(c);
 
       bg.style.transform = `translateY(${-p * 6}%) scale(${1 + p * 0.12})`;
       word.style.transform = `translateY(${-p * m.H * 0.55}px) scale(${1 + p * 0.15})`;
@@ -173,11 +187,11 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
       const drift = (1 - z) * -p * m.H * 0.25;
       laptop.style.transform = `translate(${m.dx * z}px, ${m.dy * z + drift}px) scale(${Math.exp(Math.log(m.zoom) * z)})`;
 
-      const narrow = window.innerWidth < 700;
-      pvin.style.opacity = String(narrow ? 1 - clamp((z - 0.45) / 0.25) : 1 - clamp((p - 0.64) / 0.1));
-      const f = clamp((p - 0.76) * 6);
+      // The zoom lands at p = 0.75 with the preview exactly on the real page: swap them there. The real
+      // page fades in over the preview, which stays solid until then (no half-transparent mix).
+      const f = clamp((p - 0.75) / 0.04);
+      pvin.style.opacity = f >= 1 ? '0' : '1';
       fin.style.opacity = String(f);
-      fin.style.transform = `translateY(${(1 - f) * 30}px)`;
       fin.style.pointerEvents = p > 0.8 ? 'auto' : 'none';
       cue.style.opacity = String(clamp(1 - p * 8));
     };
@@ -187,17 +201,26 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
       const S = scene.getBoundingClientRect(), L = laptop.getBoundingClientRect(), r = screen.getBoundingClientRect();
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       laptop.style.transformOrigin = `${cx - L.left}px ${cy - L.top}px`;
+      const nav = parseFloat(getComputedStyle(dive).getPropertyValue('--nav')) || 0;
       m = {
         dx: S.left + S.width / 2 - cx,
         dy: S.top + S.height / 2 - cy,
         zoom: Math.max(S.width / r.width, S.height / r.height) * 1.06,
         H: S.height,
+        W: S.width,
+        rw: r.width,
+        rh: r.height,
+        nav,
       };
-      frame();
+      // Same box as the real page: the window's width, below the navigation bar.
+      pvin.style.width = `${S.width}px`;
+      pvin.style.height = `${S.height - nav}px`;
+      if (reduce) placePreview(1);
+      else frame();
     };
 
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!reduce) window.addEventListener('scroll', onScroll, { passive: true });
     const ro = new ResizeObserver(measure);
     ro.observe(scene);
     document.fonts?.ready.then(measure);
@@ -231,10 +254,15 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
                 </div>
                 <div ref={pvRef} className={styles.pv}>
                   <div ref={pvinRef} className={styles.pvin}>
-                    <p className={styles.pl} data-t="lab" />
-                    <p className={styles.pt} data-t="tit" />
-                    <p className={styles.pi} data-t="int" />
-                    <div className={styles.pb}><span data-t="b1" /><span data-t="b2" /></div>
+                    <div className={styles.wrap}>
+                      <p className={styles.label} data-t="lab" />
+                      <p className={styles.title} data-t="tit" />
+                      <p className={styles.intro} data-t="int" />
+                      <div className={styles.btns}>
+                        <span className={`${styles.btn} ${styles.fill}`} data-t="b1" />
+                        <span className={styles.btn} data-t="b2" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -248,7 +276,7 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
           <NetBackground className="-z-10" />
           <div className={styles.wrap}>
             <p className={styles.label}>{LABEL}</p>
-            <h1>{TITLE}</h1>
+            <h1 className={styles.title}>{TITLE}</h1>
             <p className={styles.intro}>{INTRO}</p>
             <div className={styles.btns}>
               <a className={`${styles.btn} ${styles.fill}`} href={ctaHref}>Start a project</a>
