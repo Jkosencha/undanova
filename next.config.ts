@@ -9,7 +9,7 @@ const securityHeaders = [
   // Send only the origin when linking to other sites.
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // The site doesn't use these browser features, so switch them off.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   // Always use HTTPS once visited (one year).
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
