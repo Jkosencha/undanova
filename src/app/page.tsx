@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { ApproachStack } from "@/components/approach-stack";
+import { NetBackground } from "@/components/backgrounds/net";
 import { Button } from "@/components/button";
 import { CTABand } from "@/components/cta-band";
 import DiveHero from "@/components/DiveHero";
@@ -36,8 +37,10 @@ export default function Home() {
         <DiveHero navHeight={80} />
       </div>
 
-      {/* Introduction: teal, continuing from the hero's screen for a seamless hand-off */}
-      <Section tone="navy" aria-labelledby="intro-title">
+      {/* Introduction: teal, continuing from the hero's screen. Its network fades in
+          at the top where the hero's fades out, so the lines carry across the join. */}
+      <Section tone="navy" aria-labelledby="intro-title" className="relative isolate">
+        <NetBackground className="-z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" />
         <div className="mx-auto max-w-3xl text-center">
           <SectionHeading id="intro-title" title="Technology built around real-world needs." tone="dark" />
           <div className="mt-8 space-y-5 text-lg text-white/85">
