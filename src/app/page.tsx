@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
-import { ApproachSteps } from "@/components/approach-steps";
+import { ApproachStack } from "@/components/approach-stack";
 import { Button } from "@/components/button";
 import { CTABand } from "@/components/cta-band";
 import DiveHero from "@/components/DiveHero";
@@ -14,7 +14,7 @@ import { ArrowIcon, ServiceIcon } from "@/components/icons";
 import { ParallaxImage } from "@/components/parallax-image";
 import { photos } from "@/components/photo-background";
 import { ServicePreview } from "@/components/service-preview";
-import { Container, Section, SectionHeading } from "@/components/section";
+import { Section, SectionHeading } from "@/components/section";
 import { services } from "@/content/services";
 import { approach, differentiators } from "@/content/studio";
 
@@ -144,14 +144,11 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Our approach: holds in place on large screens while each step lights up */}
-      <section aria-labelledby="approach-title" className="bg-paper text-ink">
-        <Container>
-          <ApproachSteps steps={approach}>
-            <SectionHeading id="approach-title" eyebrow="Our approach" title="From idea to implementation." />
-          </ApproachSteps>
-        </Container>
-      </section>
+      {/* Our approach: stacking cards, each step sliding up over the last */}
+      <Section tone="paper" aria-labelledby="approach-title">
+        <SectionHeading id="approach-title" eyebrow="Our approach" title="From idea to implementation." />
+        <ApproachStack steps={approach} />
+      </Section>
 
       {/* Closing CTA */}
       <CTABand
