@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // CSS modules (*.module.css) keep Next's own handling: re-labelling them
+        // as plain *.css would turn their class names global.
+        condition: { not: { path: /\.module\.css$/ } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
