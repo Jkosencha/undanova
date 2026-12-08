@@ -4,6 +4,7 @@
  * Minimal and elegant: white and soft grey, spaced caps headings, photography.
  */
 import type { Metadata } from "next";
+import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { ApproachSteps } from "@/components/approach-steps";
 import { Button } from "@/components/button";
@@ -17,6 +18,9 @@ import { Container, Section, SectionHeading } from "@/components/section";
 import { services } from "@/content/services";
 import { approach, differentiators } from "@/content/studio";
 
+// The hero's code editor font, loaded on the home page only.
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
+
 export const metadata: Metadata = {
   title: { absolute: "UndaNova Digital Labs | Software development and digital solutions in Kenya" },
   description:
@@ -28,7 +32,7 @@ export default function Home() {
     <>
       {/* Hero: pulled up under the sticky header, which then sits over the scene
           as the component expects (navHeight = the header's 80px). */}
-      <div className="-mt-16 md:-mt-20">
+      <div className={`-mt-16 md:-mt-20 ${mono.variable}`}>
         <DiveHero navHeight={80} />
       </div>
 
