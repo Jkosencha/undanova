@@ -9,6 +9,7 @@
  */
 import Image from "next/image";
 import { Button } from "@/components/button";
+import { NetBackground } from "@/components/backgrounds/net";
 import { LaptopScreen } from "@/components/laptop-screen";
 import { Container } from "@/components/section";
 import { RiseName } from "@/components/rise-name";
@@ -35,6 +36,8 @@ export function HomeHero() {
             className="object-cover"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/45 to-navy/30" />
+          {/* Animated network over the washed photo, behind the name and laptop */}
+          <NetBackground />
           {/* The name: its lower part passes behind the laptop's lid (top edge at 46.7%). */}
           <h1
             id="hero-title"
