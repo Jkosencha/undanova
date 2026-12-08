@@ -12,6 +12,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import styles from './DiveHero.module.css';
+import { NetBackground } from './backgrounds/net';
 
 type Props = {
   /** Background photo WITHOUT the laptop in it, e.g. /hero/bg.jpg */
@@ -161,6 +162,8 @@ export default function DiveHero({
         </div>
 
         <div ref={finalRef} className={styles.final}>
+          {/* Network behind the text; fades in with this layer */}
+          <NetBackground className="-z-10" />
           <div className={styles.wrap}>
             <p className={styles.label}>UndaNova Digital Labs</p>
             <h1>We build what’s next.</h1>

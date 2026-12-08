@@ -6,8 +6,9 @@
  * by a thin line that fades with distance, and points near the cursor link to
  * it. Fills its parent (place it inside a positioned element).
  *
- * Kept light: fewer points on phones, paused when the hero is off-screen or
- * the tab is hidden, and a single still frame under reduced motion.
+ * Kept light: fewer points on phones, paused when it's off-screen, faded out
+ * (inline opacity 0 on its parent) or the tab is hidden, and a single still
+ * frame under reduced motion.
  */
 import { useEffect, useRef } from "react";
 
@@ -124,8 +125,13 @@ export function NetBackground({ className = "" }: { className?: string }) {
       frame = requestAnimationFrame(step);
     };
 
+    // Shown: false while the host is faded fully out with an inline opacity of 0
+    // (the hero's teal page before it appears), so nothing runs unseen.
+    const isShown = () => parseFloat(host.style.opacity || "1") > 0;
+    let shown = isShown();
+
     const start = () => {
-      if (still || frame || !visible || document.hidden) return;
+      if (still || frame || !visible || !shown || document.hidden) return;
       frame = requestAnimationFrame(step);
     };
     const stop = () => {
@@ -137,7 +143,7 @@ export function NetBackground({ className = "" }: { className?: string }) {
     const sizeObserver = new ResizeObserver(resize);
     sizeObserver.observe(host);
 
-    // Pause while the hero is off-screen or the tab is hidden.
+    // Pause while off-screen or the tab is hidden.
     const viewObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
@@ -146,6 +152,12 @@ export function NetBackground({ className = "" }: { className?: string }) {
     viewObserver.observe(canvas);
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVisibility);
+    const fadeObserver = new MutationObserver(() => {
+      shown = isShown();
+      if (shown) start();
+      else stop();
+    });
+    fadeObserver.observe(host, { attributes: true, attributeFilter: ["style"] });
 
     // The cursor: tracked on the whole hero, since content sits above the canvas.
     const section = host.closest("section") ?? host;
@@ -167,6 +179,7 @@ export function NetBackground({ className = "" }: { className?: string }) {
       stop();
       sizeObserver.disconnect();
       viewObserver.disconnect();
+      fadeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerleave", onLeave);
