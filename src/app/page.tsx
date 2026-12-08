@@ -1,5 +1,6 @@
 /**
- * Home: hero, introduction, what we do, why UndaNova, our approach, closing CTA.
+ * Home: "dive into the screen" hero, introduction, what we do, why UndaNova, our
+ * approach, closing CTA.
  * Minimal and elegant: white and soft grey, spaced caps headings, photography.
  */
 import type { Metadata } from "next";
@@ -7,7 +8,7 @@ import Link from "next/link";
 import { ApproachSteps } from "@/components/approach-steps";
 import { Button } from "@/components/button";
 import { CTABand } from "@/components/cta-band";
-import { HomeHero } from "@/components/home-hero";
+import DiveHero from "@/components/DiveHero";
 import { ArrowIcon, ServiceIcon } from "@/components/icons";
 import { ParallaxImage } from "@/components/parallax-image";
 import { photos } from "@/components/photo-background";
@@ -25,13 +26,17 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <HomeHero />
+      {/* Hero: pulled up under the sticky header, which then sits over the scene
+          as the component expects (navHeight = the header's 80px). */}
+      <div className="-mt-16 md:-mt-20">
+        <DiveHero navHeight={80} />
+      </div>
 
-      {/* Introduction */}
-      <Section aria-labelledby="intro-title">
+      {/* Introduction: teal, continuing from the hero's screen for a seamless hand-off */}
+      <Section tone="navy" aria-labelledby="intro-title">
         <div className="mx-auto max-w-3xl text-center">
-          <SectionHeading id="intro-title" title="Technology built around real-world needs." />
-          <div className="mt-8 space-y-5 text-lg text-ink">
+          <SectionHeading id="intro-title" title="Technology built around real-world needs." tone="dark" />
+          <div className="mt-8 space-y-5 text-lg text-white/85">
             <p>
               At UndaNova, we believe technology should do more than look impressive. It should solve problems, simplify
               processes and create meaningful opportunities.
