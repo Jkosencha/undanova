@@ -12,10 +12,12 @@ export function StatusBadge({ status, tone = "light" }: { status: WorkStatus; to
 type WorkCardProps = {
   item: WorkItem;
   headingLevel?: "h2" | "h3";
+  /** Load the thumbnail straight away (for the first card, on screen at load). */
+  eager?: boolean;
 };
 
 /** Project card: thumbnail, category, title and summary, linking to the case study. */
-export function WorkCard({ item, headingLevel = "h3" }: WorkCardProps) {
+export function WorkCard({ item, headingLevel = "h3", eager = false }: WorkCardProps) {
   const Heading = headingLevel;
   const [cover] = item.images;
   return (
@@ -27,7 +29,8 @@ export function WorkCard({ item, headingLevel = "h3" }: WorkCardProps) {
           width={800}
           height={500}
           sizes="(min-width: 768px) 33vw, 100vw"
-          className="aspect-[16/10] w-full object-cover"
+          loading={eager ? "eager" : "lazy"}
+          className="aspect-[16/10] w-full object-cover object-top"
         />
       ) : (
         <ProjectCover kind={item.preview} className="aspect-[16/10] transition-transform duration-700 group-hover:scale-[1.03]" />
