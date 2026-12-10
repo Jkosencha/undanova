@@ -14,6 +14,11 @@ function getProject(slug: string) {
   return work.find((item) => item.slug === slug);
 }
 
+// Every project page is prerendered (generateStaticParams), so reading the slug from
+// params needs no loading state; this opts the route out of the dev-time
+// instant-navigation check, which otherwise flags the params access.
+export const instant = false;
+
 export function generateStaticParams() {
   return work.map((item) => ({ slug: item.slug }));
 }
@@ -59,9 +64,14 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           </span>
         }
       >
-        <Button href={`/contact?service=${serviceFor[project.preview]}`} className="mt-10">
-          Start a similar project
-        </Button>
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button href={`/contact?service=${serviceFor[project.preview]}`}>Start a similar project</Button>
+          {project.url && (
+            <Button href={project.url} variant="secondary" target="_blank" rel="noopener noreferrer">
+              Visit the {project.preview === "shop" ? "shop" : "website"}
+            </Button>
+          )}
+        </div>
       </PageHeader>
 
       {/* Main image (or an illustration until screenshots are added) and key facts */}
@@ -70,11 +80,11 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           <Image
             src={hero.src}
             alt={hero.alt}
-            width={1200}
-            height={675}
+            width={1600}
+            height={1000}
             sizes="(min-width: 1200px) 1136px, 100vw"
             priority
-            className="reveal-zoom aspect-video w-full border border-mist object-cover"
+            className="reveal-zoom aspect-[16/10] w-full border border-mist object-cover object-top"
           />
         ) : (
           <ProjectCover kind={project.preview} className="reveal-zoom h-72 border border-mist sm:h-[28rem]" />
@@ -121,16 +131,16 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
       {gallery.length > 0 && (
         <Section aria-label="Screenshots">
-          <ul className="reveal-stagger grid gap-6 md:grid-cols-2">
+          <ul className={`reveal-stagger grid gap-6 ${gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
             {gallery.map((image) => (
               <li key={image.src}>
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  width={1200}
-                  height={675}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="aspect-video w-full border border-mist object-cover"
+                  width={1600}
+                  height={1000}
+                  sizes={gallery.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1200px) 1136px, 100vw"}
+                  className="aspect-[16/10] w-full border border-mist object-cover object-top"
                 />
               </li>
             ))}
