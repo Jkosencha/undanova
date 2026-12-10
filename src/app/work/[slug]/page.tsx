@@ -5,6 +5,7 @@ import { Button } from "@/components/button";
 import { CTABand } from "@/components/cta-band";
 import { PageHeader } from "@/components/page-header";
 import { Container, Section, SectionHeading } from "@/components/section";
+import { TechStack } from "@/components/tech-stack";
 import { TextLink } from "@/components/text-link";
 import { ProjectCover } from "@/components/visuals";
 import { StatusBadge, WorkCard } from "@/components/work-card";
@@ -117,13 +118,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           {project.stack.length > 0 && (
             <div className="text-center">
               <SectionHeading id="stack" title="Technologies used" />
-              <ul className="mt-6 flex flex-wrap justify-center gap-2">
-                {project.stack.map((tech) => (
-                  <li key={tech} className="caps-sm border border-navy/25 px-3 py-2 text-[10px] text-navy">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <TechStack items={project.stack} />
             </div>
           )}
         </Container>
