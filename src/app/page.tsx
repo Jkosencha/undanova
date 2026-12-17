@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: "UndaNova Digital Labs | Software development and digital solutions in Kenya" },
   description:
     "UndaNova is a software development and digital solutions studio in Kenya: web development, custom software, business systems, UI/UX design, automation and digital transformation.",
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {

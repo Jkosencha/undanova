@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Web development, custom software development, business management systems, UI/UX design, automation and digital transformation services in Kenya.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

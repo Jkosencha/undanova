@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "UndaNova is a digital solutions studio in Kenya building software, platforms and technology solutions that help organizations operate more effectively.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

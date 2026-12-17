@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Our Work",
   description:
     "Selected web development, custom software and business system projects by UndaNova, a digital solutions studio in Kenya.",
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

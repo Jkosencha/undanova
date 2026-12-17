@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How UndaNova collects, uses and protects your personal data.",
+  alternates: { canonical: "/privacy" },
 };
 
 // TODO: Kenyan lawyer to review; confirm whether UndaNova must register with the ODPC.

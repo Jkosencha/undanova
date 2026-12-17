@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Start a project with UndaNova. Tell us about your website, software, business system or digital transformation idea.",
+  alternates: { canonical: "/contact" },
 };
 
 // Guidance only (not promises): what makes an inquiry easy to respond to.

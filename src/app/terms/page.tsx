@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "The terms for using the UndaNova website.",
+  alternates: { canonical: "/terms" },
 };
 
 // TODO: Kenyan lawyer to review. Project work is covered by a separate signed agreement.
