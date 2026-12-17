@@ -236,7 +236,7 @@ export default function DiveHero({ bgSrc = '/hero/bg.jpg', navHeight = 72, ctaHr
         </div>
         <div className={styles.tint} aria-hidden="true" />
 
-        <p ref={wordRef} className={styles.word} aria-label="UndaNova">
+        <p ref={wordRef} className={styles.word} role="img" aria-label="UndaNova">
           {'UndaNova'.split('').map((c, i) => (
             <span key={i} aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>{c}</span>
           ))}
