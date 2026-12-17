@@ -79,7 +79,7 @@ export const work: WorkItem[] = [
       },
     ],
     status: "live",
-    url: "https://namelok-naretoi-home.netlify.app/",
+    url: "https://nameloknaretoihome.org/",
     preview: "dashboard",
   },
   {
