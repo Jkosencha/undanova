@@ -8,7 +8,6 @@ export const site = {
   tagline: "We build what's next.",
   description:
     "UndaNova is a digital solutions studio designing and building practical software, digital platforms and technology solutions for businesses and organizations.",
-  // TODO: confirm the domain (undanova.com or undanova.co.ke).
   url: "https://undanova.com",
   // TODO: replace with the verified official UndaNova email address.
   email: "hello@undanova.com",
