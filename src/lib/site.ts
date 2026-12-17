@@ -9,7 +9,6 @@ export const site = {
   description:
     "UndaNova is a digital solutions studio designing and building practical software, digital platforms and technology solutions for businesses and organizations.",
   url: "https://undanova.com",
-  // TODO: replace with the verified official UndaNova email address.
   email: "hello@undanova.com",
   // Official WhatsApp/phone number in international format, digits only (e.g. 2547XXXXXXXX).
   // Leave empty until an official business number is available: WhatsApp buttons stay hidden until then.
