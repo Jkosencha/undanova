@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ContactState, sendContactMessage } from "@/app/contact/actions";
 import { buttonClasses } from "@/components/button";
+import { AlertIcon } from "@/components/icons";
 import { TextLink } from "@/components/text-link";
 import {
   type ContactErrors,
@@ -55,7 +56,8 @@ function Field({
       )}
       <div className="mt-1">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm font-medium text-navy">
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-2 text-sm font-medium text-navy">
+          <AlertIcon className="mt-0.5 size-4 shrink-0" />
           {error}
         </p>
       )}
@@ -243,6 +245,16 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         </Link>
         .
       </p>
+
+      {/* Errors sit above, often off screen: say so next to the button. */}
+      {Object.keys(errors).length > 0 && (
+        <p role="alert" className="flex items-start gap-2 border-l-2 border-navy bg-paper p-4 text-sm font-medium text-navy">
+          <AlertIcon className="mt-0.5 size-4 shrink-0" />
+          {Object.keys(errors).length === 1
+            ? "Please check the highlighted field above, then send again."
+            : "Please check the highlighted fields above, then send again."}
+        </p>
+      )}
 
       <button
         type="submit"

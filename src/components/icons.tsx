@@ -6,6 +6,7 @@
 import {
   ArrowRight,
   Check,
+  CircleAlert,
   CodeXml,
   Globe,
   LayoutDashboard,
@@ -48,6 +49,7 @@ export const MenuIcon = ui(Menu, 1.75);
 export const CloseIcon = ui(X, 1.75);
 export const ArrowIcon = ui(ArrowRight);
 export const CheckIcon = ui(Check, 2.25);
+export const AlertIcon = ui(CircleAlert, 2);
 
 const serviceIcons: Record<string, LucideIcon> = {
   "web-development": Globe,
