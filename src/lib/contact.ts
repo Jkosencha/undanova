@@ -67,7 +67,7 @@ export function validateContact(values: ContactValues): ContactErrors {
 
   if (!serviceOptions.some((o) => o.value === values.service)) errors.service = "Please choose a service.";
 
-  if (values.message.length < 10) errors.message = "Please tell us a little more (at least 10 characters).";
+  if (!values.message) errors.message = "Please tell us what you'd like to build or solve.";
   else if (values.message.length > 5000) errors.message = "Please keep your description under 5,000 characters.";
 
   return errors;
