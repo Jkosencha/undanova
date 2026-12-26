@@ -1,20 +1,41 @@
 # UndaNova
 
-The website for UndaNova, a Kenyan software studio that builds practical websites, apps and business systems for small and growing businesses, NGOs and schools.
+The website for UndaNova Digital Labs, an independent digital solutions and software development studio for businesses, startups, NGOs, schools and organizations in Kenya and Africa.
 
-*Unda* is Swahili for "create" and *nova* is Latin for "new": together, "create something new".
+**We build what's next.** Live at [undanova.com](https://undanova.com).
 
 ## What's on the site
 
-- **Home**: who UndaNova is, what it builds, why clients choose it, featured work and how a project runs
-- **Services**: business websites, NGO and school systems, e-commerce with M-Pesa, and support and maintenance, with ways to work together and answers to common questions
-- **Work**: projects and case studies
-- **SaaS**: ready-made NGO, POS and restaurant systems (coming soon)
-- **About**: the founder's story and the meaning of the name
-- **Contact**: an enquiry form, WhatsApp and what happens after you get in touch
+- **Home**: what UndaNova does, why clients choose it and how a project runs
+- **About**: who we are, our mission, vision and values
+- **Services**: an overview, plus a page for each of the six services: web development, custom software, business systems, UI/UX design, automation and integrations, and digital transformation consulting
+- **Our Work**: selected projects, each with its own case study
+- **Contact**: an inquiry form, sent by email
+- **Privacy Policy** and **Terms of Service**
 
-The site is designed mobile-first for people on mid-range Android phones and mobile data, with M-Pesa, SMS and WhatsApp at its centre.
+The site is designed mobile-first, for people on phones and mobile data.
 
 ## Built with
 
-Next.js, TypeScript and Tailwind CSS.
+Next.js, React, TypeScript and Tailwind CSS. Hosted on Vercel, with Resend for contact form emails and Vercel Web Analytics for cookie-free visitor statistics.
+
+## Run it locally
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Then open [localhost:3000](http://localhost:3000). Without a Resend API key in `.env.local`, contact form messages are logged to the server console instead of emailed.
+
+## Where to edit
+
+| What | Where |
+|---|---|
+| Contact details, social links and navigation | `src/lib/site.ts` |
+| Services (names, summaries, what's included) | `src/content/services.ts` |
+| Copy for each service page | `src/content/service-pages.ts` |
+| Projects | `src/content/work.ts` |
+| Approach, mission, vision and values | `src/content/studio.ts` |
+| Colours and type | `src/app/globals.css` |
