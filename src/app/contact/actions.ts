@@ -11,6 +11,7 @@ import {
   validateContact,
 } from "@/lib/contact";
 import { site } from "@/lib/site";
+import { spamReasons } from "@/lib/spam";
 
 export type ContactState =
   | { status: "idle" }
@@ -21,8 +22,9 @@ export type ContactState =
 const labelFor = (options: { value: string; label: string }[], value: string) =>
   options.find((o) => o.value === value)?.label ?? "Not given";
 
-function formatEmail(v: ContactValues) {
+function formatEmail(v: ContactValues, spam: string[]) {
   return [
+    ...(spam.length > 0 ? [`Possible spam: ${spam.join(", ")}.`, ""] : []),
     `Name: ${v.name}`,
     `Organization: ${v.organisation || "Not given"}`,
     `Email: ${v.email}`,
@@ -67,8 +69,9 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     return { status: "error", values };
   }
 
-  const subject = `New inquiry from ${values.name}${values.organisation ? ` (${values.organisation})` : ""}`;
-  const text = formatEmail(values);
+  const spam = spamReasons(values);
+  const subject = `${spam.length > 0 ? "[Possible spam] " : ""}New inquiry from ${values.name}${values.organisation ? ` (${values.organisation})` : ""}`;
+  const text = formatEmail(values, spam);
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
