@@ -38,11 +38,7 @@ export function LegalPage({
             </ol>
           </nav>
           <div className="max-w-3xl">
-            <p className="border-l-2 border-navy bg-paper p-5 text-ink">
-              {/* TODO: have a Kenyan lawyer review this page before launch. */}
-              <strong className="text-navy">Draft.</strong> This page is a plain-language draft and will be reviewed by
-              a lawyer before the site launches. Last updated {updated}.
-            </p>
+            <p className="text-sm text-ink">Last updated {updated}</p>
             <div className="mt-10 space-y-12">
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-28">
