@@ -15,6 +15,7 @@ import {
   serviceOptions,
   validateContact,
 } from "@/lib/contact";
+import { site } from "@/lib/site";
 
 // Underlined fields: a clear 1px charcoal line (3:1+ contrast), turning into a 2px
 // teal-blue line on focus or when there's an error.
@@ -68,6 +69,19 @@ function Field({
 const describedBy = (id: string, error?: string, hint?: boolean) =>
   [hint ? `${id}-hint` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined;
 
+/**
+ * Sends the form. If the request can't be made (no connection, or a blocker
+ * stops the bot check's script), show the "didn't send" message rather than
+ * breaking the page.
+ */
+async function send(prev: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await sendContactMessage(prev, formData);
+  } catch {
+    return { status: "error", values: readContactForm(formData) };
+  }
+}
+
 /** Reads ?service= from the URL so "Get a quote" buttons pre-fill the service. */
 export function ContactFormWithParams() {
   const params = useSearchParams();
@@ -77,7 +91,7 @@ export function ContactFormWithParams() {
 }
 
 export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
-  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContactMessage, { status: "idle" });
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(send, { status: "idle" });
   const [clientErrors, setClientErrors] = useState<ContactErrors>({});
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -123,7 +137,11 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     <form ref={formRef} action={formAction} onSubmit={onSubmit} noValidate className="space-y-8">
       {state.status === "error" && (
         <div role="alert" className="bg-navy p-4 text-white">
-          Sorry, your inquiry didn&apos;t send. Please try again, or email us directly.
+          Sorry, your inquiry didn&apos;t send. Please try again, or email us at{" "}
+          <a href={`mailto:${site.email}`} className="underline underline-offset-2">
+            {site.email}
+          </a>
+          .
         </div>
       )}
 

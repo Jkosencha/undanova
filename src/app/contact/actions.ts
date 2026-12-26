@@ -1,5 +1,6 @@
 "use server";
 
+import { checkBotId } from "botid/server";
 import {
   type ContactErrors,
   type ContactValues,
@@ -33,6 +34,19 @@ function formatEmail(v: ContactValues) {
   ].join("\n");
 }
 
+/**
+ * Vercel BotID's verdict on this request. If the check itself fails, let the
+ * inquiry through: a little spam is better than losing a real client.
+ */
+async function isBot() {
+  try {
+    return (await checkBotId({ advancedOptions: { checkLevel: "basic" } })).isBot;
+  } catch (error) {
+    console.error("[contact] Bot check unavailable", error);
+    return false;
+  }
+}
+
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const values = readContactForm(formData);
 
@@ -47,10 +61,19 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     return { status: "invalid", errors, values };
   }
 
+  // The form then suggests emailing us, in case a real person is ever caught.
+  if (await isBot()) {
+    console.warn("[contact] Blocked by the bot check");
+    return { status: "error", values };
+  }
+
+  const subject = `New inquiry from ${values.name}${values.organisation ? ` (${values.organisation})` : ""}`;
+  const text = formatEmail(values);
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     // No key yet (e.g. local development): log it so nothing is lost, and still show success.
-    console.log("[contact] RESEND_API_KEY not set. Submission:\n" + formatEmail(values));
+    console.log("[contact] RESEND_API_KEY not set. Submission:\n" + subject + "\n\n" + text);
     return { status: "success", name: values.name };
   }
 
@@ -65,8 +88,8 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
         from: process.env.CONTACT_FROM_EMAIL || "UndaNova website <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO_EMAIL || site.email],
         reply_to: isEmail(values.email) ? values.email : undefined,
-        subject: `New inquiry from ${values.name}${values.organisation ? ` (${values.organisation})` : ""}`,
-        text: formatEmail(values),
+        subject,
+        text,
       }),
     });
 

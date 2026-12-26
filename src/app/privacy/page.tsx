@@ -47,6 +47,10 @@ export default function PrivacyPage() {
                 browser. It doesn&apos;t use cookies, and we see the results as overall statistics, not as individual
                 people.
               </p>
+              <p>
+                When you send the form, Vercel BotID runs an automatic check on technical details of your browser and
+                connection to tell people from bots. This helps us keep out spam.
+              </p>
               <p>We don&apos;t use advertising trackers, and we don&apos;t sell your data.</p>
             </>
           ),
@@ -68,7 +72,7 @@ export default function PrivacyPage() {
             <>
               <p>We use a small number of trusted services to run this website:</p>
               <ul>
-                <li>Vercel, which hosts the website and provides visitor statistics</li>
+                <li>Vercel, which hosts the website and provides visitor statistics and the bot check</li>
                 <li>Resend, which delivers contact form messages to our inbox</li>
               </ul>
               <p>These services may process data outside Kenya. We only use providers with appropriate safeguards.</p>
