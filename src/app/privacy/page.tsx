@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       intro="What we collect when you contact us, why, and how we keep it safe."
-      updated="18 November 2026"
+      updated="26 December 2026"
       sections={[
         {
           id: "who",
@@ -41,6 +41,12 @@ export default function PrivacyPage() {
                 <li>your business or organization and phone number, if you give them</li>
                 <li>the service you&apos;re interested in and your project description</li>
               </ul>
+              <p>
+                We also use Vercel Web Analytics to understand how the website is used. It records the pages visited, the
+                site a visitor came from, their approximate location (such as country) and their type of device and
+                browser. It doesn&apos;t use cookies, and we see the results as overall statistics, not as individual
+                people.
+              </p>
               <p>We don&apos;t use advertising trackers, and we don&apos;t sell your data.</p>
             </>
           ),
@@ -62,7 +68,7 @@ export default function PrivacyPage() {
             <>
               <p>We use a small number of trusted services to run this website:</p>
               <ul>
-                <li>Vercel, which hosts the website</li>
+                <li>Vercel, which hosts the website and provides visitor statistics</li>
                 <li>Resend, which delivers contact form messages to our inbox</li>
               </ul>
               <p>These services may process data outside Kenya. We only use providers with appropriate safeguards.</p>

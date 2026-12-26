@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Jost } from "next/font/google";
 import { OrganizationJsonLd } from "@/components/json-ld";
@@ -67,6 +68,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <path d="m6 15 6-6 6 6" />
           </svg>
         </a>
+        {/* Cookie-free visitor statistics (described in the Privacy Policy). */}
+        <Analytics />
       </body>
     </html>
   );
