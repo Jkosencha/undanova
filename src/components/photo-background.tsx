@@ -1,16 +1,16 @@
 import Image from "next/image";
-import analyticsLaptop from "@/assets/photos/analytics-laptop.jpg";
 import cafeCode from "@/assets/photos/cafe-code.jpg";
 import codeDesk from "@/assets/photos/code-desk.jpg";
 import codeSunset from "@/assets/photos/code-sunset.jpg";
 import lakeSunset from "@/assets/photos/lake-sunset.jpg";
 import metricsScreen from "@/assets/photos/metrics-screen.jpg";
+import nulaLeerShop from "@/assets/photos/nula-leer-shop.jpg";
 import openOffice from "@/assets/photos/open-office.jpg";
 import pathSunset from "@/assets/photos/path-sunset.jpg";
+import savannahDashboard from "@/assets/photos/savannah-dashboard.jpg";
 import stickyBoard from "@/assets/photos/sticky-board.jpg";
 import studioDesk from "@/assets/photos/studio-desk.jpg";
 import valleySunset from "@/assets/photos/valley-sunset.jpg";
-import websiteImac from "@/assets/photos/website-imac.jpg";
 import whiteMacbook from "@/assets/photos/white-macbook.jpg";
 import whiteDesk from "@/assets/photos/white-desk.jpg";
 
@@ -19,23 +19,24 @@ import whiteDesk from "@/assets/photos/white-desk.jpg";
  * Page headers and calls to action use UndaNova's own photos (screens showing
  * code, desktop files or personal names are blurred). Body images are free
  * Unsplash photos: studioDesk (Lasse Jensen), whiteDesk (Andrew Neel),
- * websiteImac (Annie Spratt), codeDesk (Rich Tervet), analyticsLaptop
- * (Luke Chesser), stickyBoard (Paymo), metricsScreen (Stephen Dawson),
+ * codeDesk (Rich Tervet), stickyBoard (Paymo), metricsScreen (Stephen Dawson),
  * openOffice (Madeline Liu) and whiteMacbook (KOBU Agency, on Contact).
+ * nulaLeerShop and savannahDashboard are UndaNova's own projects, framed from
+ * the screenshots in public/work (sample data, no personal names).
  */
 export const photos = {
-  analyticsLaptop,
   cafeCode,
   codeDesk,
   codeSunset,
   lakeSunset,
   metricsScreen,
+  nulaLeerShop,
   openOffice,
   pathSunset,
+  savannahDashboard,
   stickyBoard,
   studioDesk,
   valleySunset,
-  websiteImac,
   whiteMacbook,
   whiteDesk,
 };
@@ -47,9 +48,9 @@ export type PhotoName = keyof typeof photos;
 
 /** A photo for each service, keyed by the service slug (Services page and the Home preview). */
 export const serviceImage: Record<string, { photo: PhotoName; alt: string }> = {
-  "web-development": { photo: "websiteImac", alt: "A desktop computer showing a website on a wooden desk" },
+  "web-development": { photo: "nulaLeerShop", alt: "The Nula Leer online shop, built by UndaNova, in a browser window" },
   "custom-software": { photo: "codeDesk", alt: "A laptop showing code on a white desk beside a lamp" },
-  "business-systems": { photo: "analyticsLaptop", alt: "A laptop showing an analytics dashboard with charts" },
+  "business-systems": { photo: "savannahDashboard", alt: "The Savannah Minimart dashboard, built by UndaNova, with sales, stock alerts and reports (sample data)" },
   "ui-ux-design": { photo: "stickyBoard", alt: "Sticky notes arranged in columns on a whiteboard" },
   "automation-integrations": { photo: "metricsScreen", alt: "A screen showing live performance metrics" },
   "digital-transformation": { photo: "openOffice", alt: "A modern open-plan office with workstations" },
