@@ -1,6 +1,7 @@
 /**
  * Services: a photo-led section per service (alternating sides) with its
- * description, business value, what's included and a call to action.
+ * description, business value, what's included, a call to action and a link to
+ * the service's own page.
  */
 import type { Metadata } from "next";
 import { Button } from "@/components/button";
@@ -10,6 +11,7 @@ import { PageHeader } from "@/components/page-header";
 import { ParallaxImage } from "@/components/parallax-image";
 import { photos, serviceImage } from "@/components/photo-background";
 import { Container } from "@/components/section";
+import { TextLink } from "@/components/text-link";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -85,10 +87,13 @@ export default function ServicesPage() {
                   ))}
                 </ul>
 
-                <Button href={`/contact?service=${service.slug}`} className="mt-10">
-                  Discuss your project
-                  <ArrowIcon className="size-3.5" />
-                </Button>
+                <div className="mt-10 flex flex-col items-start gap-x-8 gap-y-4 sm:flex-row sm:items-center">
+                  <Button href={`/contact?service=${service.slug}`}>
+                    Discuss your project
+                    <ArrowIcon className="size-3.5" />
+                  </Button>
+                  <TextLink href={`/services/${service.slug}`}>More about {service.shortTitle}</TextLink>
+                </div>
               </div>
             </Container>
           </section>

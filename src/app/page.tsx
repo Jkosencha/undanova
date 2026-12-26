@@ -74,7 +74,7 @@ export default function Home() {
               {services.map((service, i) => (
                 <li key={service.slug} data-service={service.slug} className="border-b border-navy/15">
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     prefetch={false}
                     className="group relative isolate grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-2 px-2 py-7 sm:gap-x-8 sm:px-6 md:py-8"
                   >

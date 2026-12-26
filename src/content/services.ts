@@ -1,7 +1,8 @@
 /**
  * UndaNova's services. The home page shows `title` and `summary`; the Services
  * page shows everything. Add a new service here and it appears everywhere
- * (home, services page, footer, contact form).
+ * (home, services page, footer, contact form, sitemap), then add the copy for
+ * its own page in service-pages.ts.
  */
 export type Service = {
   slug: string;

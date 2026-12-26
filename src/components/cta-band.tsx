@@ -7,8 +7,10 @@ import { hasWhatsapp, whatsappUrl } from "@/lib/site";
 type CTABandProps = {
   title?: string;
   text?: string;
-  /** Main button label (links to the contact page). */
+  /** Main button label. */
   label?: string;
+  /** Main button link, e.g. the contact page with a service already chosen. */
+  href?: string;
 };
 
 /** Closing call to action over a blueprint-grid photo: spaced caps title and a clear next step. */
@@ -16,6 +18,7 @@ export function CTABand({
   title = "Have an idea worth building?",
   text = "Let's turn your business challenges and ideas into practical digital solutions.",
   label = "Start a Project",
+  href = "/contact",
 }: CTABandProps) {
   return (
     <section
@@ -29,7 +32,7 @@ export function CTABand({
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-white/80">{text}</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href="/contact" tone="dark">
+          <Button href={href} tone="dark">
             {label}
           </Button>
           {/* Shown only once an official WhatsApp number is set in lib/site.ts. */}
